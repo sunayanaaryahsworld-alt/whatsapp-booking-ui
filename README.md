@@ -1,36 +1,78 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# WhatsApp Booking UI (Salon & Spa)
 
-## Getting Started
+A WhatsApp-style booking flow UI built using **Next.js**, inspired by real-world salon appointment systems.
 
-First, run the development server:
+This project simulates how customers can book salon services through a WhatsApp-like chat experience.
+
+---
+
+## 🚀 Features
+
+- WhatsApp-style chat UI
+- Greeting-based flow (Hi / Hello to start)
+- Branch selection
+- Services fetched from live backend API
+- Staff selection
+- Calendar-based date selection
+- Time slot selection
+- Booking success confirmation
+- Fixed header & input (like real WhatsApp)
+- Auto-scroll chat experience
+
+---
+
+## 🧩 Booking Flow
+
+1. User types **Hi / Hello**
+2. Bot welcomes the user
+3. User selects **Branch**
+4. Services load from API
+5. User selects **Service**
+6. Select **Staff**
+7. Choose **Date from calendar**
+8. Select **Time slot**
+9. Booking confirmation message shown
+
+---
+
+## 🔗 API Used
+
+https://cutpointbackend.onrender.com/api/customer/services/${branch.pincode}
+
+
+---
+
+## 🛠️ Tech Stack
+
+- Next.js 16 (App Router)
+- TypeScript
+- Tailwind CSS
+- React Hooks
+- REST API integration
+
+---
+
+## 📱 UI Preview
+
+- Mobile-sized WhatsApp layout
+- Fixed header and input
+- Scrollable chat body
+- Real chat-like interaction
+
+---
+
+## ⚙️ Installation & Run
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open in browser:
+http://localhost:3000/ws
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+📂 Project Structure
+src/
+ └── app/
+     └── ws/
+         └── page.tsx
