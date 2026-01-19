@@ -1,0 +1,135 @@
+import {
+  Appointment,
+  WalkInEntry,
+  Stylist,
+  Service,
+  DashboardStats,
+} from "../app/receptionist/types/receptionist";
+
+export const stylists: Stylist[] = [
+  { id: '1', name: 'Anita Sharma', specializations: ['Hair Spa', 'Hair Color'], available: true },
+  { id: '2', name: 'Rahul Verma', specializations: ['Hair Cut', 'Beard Styling'], available: true },
+  { id: '3', name: 'Priya Kapoor', specializations: ['Makeup', 'Facial'], available: false },
+  { id: '4', name: 'Arjun Singh', specializations: ['Hair Cut', 'Hair Spa'], available: true },
+  { id: '5', name: 'Meera Joshi', specializations: ['Nails', 'Pedicure'], available: true },
+];
+
+export const services: Service[] = [
+  { id: '1', name: 'Hair Cut', duration: 30, price: 500, category: 'hair' },
+  { id: '2', name: 'Hair Spa', duration: 60, price: 1200, category: 'hair' },
+  { id: '3', name: 'Hair Color', duration: 90, price: 2500, category: 'hair' },
+  { id: '4', name: 'Beard Trim', duration: 15, price: 200, category: 'hair' },
+  { id: '5', name: 'Facial', duration: 45, price: 1500, category: 'skin' },
+  { id: '6', name: 'Manicure', duration: 30, price: 600, category: 'nails' },
+  { id: '7', name: 'Pedicure', duration: 45, price: 800, category: 'nails' },
+  { id: '8', name: 'Bridal Makeup', duration: 120, price: 15000, category: 'makeup' },
+];
+
+export const todayAppointments: Appointment[] = [
+  {
+    id: '1',
+    customer: { id: 'c1', name: 'Riya Sharma', phone: '+91 98765 43210', visitCount: 5 },
+    service: services[1],
+    stylist: stylists[0],
+    date: new Date(),
+    time: '10:00 AM',
+    duration: 60,
+    status: 'completed',
+    createdAt: new Date(),
+  },
+  {
+    id: '2',
+    customer: { id: 'c2', name: 'Neha Patil', phone: '+91 87654 32109', visitCount: 2 },
+    service: services[0],
+    stylist: stylists[1],
+    date: new Date(),
+    time: '11:00 AM',
+    duration: 30,
+    status: 'in-progress',
+    createdAt: new Date(),
+  },
+  {
+    id: '3',
+    customer: { id: 'c3', name: 'Aisha Khan', phone: '+91 76543 21098', visitCount: 1 },
+    service: services[2],
+    stylist: stylists[0],
+    date: new Date(),
+    time: '12:30 PM',
+    duration: 90,
+    status: 'confirmed',
+    createdAt: new Date(),
+  },
+  {
+    id: '4',
+    customer: { id: 'c4', name: 'Kavya Reddy', phone: '+91 65432 10987', visitCount: 8 },
+    service: services[4],
+    stylist: stylists[2],
+    date: new Date(),
+    time: '02:00 PM',
+    duration: 45,
+    status: 'confirmed',
+    createdAt: new Date(),
+  },
+  {
+    id: '5',
+    customer: { id: 'c5', name: 'Simran Kaur', phone: '+91 54321 09876', visitCount: 3 },
+    service: services[0],
+    stylist: stylists[3],
+    date: new Date(),
+    time: '03:30 PM',
+    duration: 30,
+    status: 'pending',
+    createdAt: new Date(),
+  },
+  {
+    id: '6',
+    customer: { id: 'c6', name: 'Tanya Gupta', phone: '+91 43210 98765', visitCount: 12 },
+    service: services[5],
+    stylist: stylists[4],
+    date: new Date(),
+    time: '04:00 PM',
+    duration: 30,
+    status: 'confirmed',
+    createdAt: new Date(),
+  },
+];
+
+export const walkInQueue: WalkInEntry[] = [
+  {
+    id: 'w1',
+    customer: { id: 'wc1', name: 'Amit Kumar', phone: '+91 98123 45678', visitCount: 0 },
+    service: services[0],
+    stylist: stylists[1],
+    status: 'in-service',
+    queueNumber: 1,
+    estimatedWait: 0,
+    checkedInAt: new Date(Date.now() - 20 * 60000),
+    startedAt: new Date(Date.now() - 15 * 60000),
+  },
+  {
+    id: 'w2',
+    customer: { id: 'wc2', name: 'Vikram Patel', phone: '+91 87234 56789', visitCount: 0 },
+    service: services[3],
+    status: 'waiting',
+    queueNumber: 2,
+    estimatedWait: 15,
+    checkedInAt: new Date(Date.now() - 10 * 60000),
+  },
+  {
+    id: 'w3',
+    customer: { id: 'wc3', name: 'Rohan Mehta', phone: '+91 76345 67890', visitCount: 0 },
+    service: services[0],
+    status: 'waiting',
+    queueNumber: 3,
+    estimatedWait: 30,
+    checkedInAt: new Date(Date.now() - 5 * 60000),
+  },
+];
+
+export const dashboardStats: DashboardStats = {
+  todayAppointments: 12,
+  walkInsToday: 5,
+  inProgress: 3,
+  revenue: 24500,
+  avgWaitTime: 18,
+};
